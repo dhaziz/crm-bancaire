@@ -24,10 +24,12 @@ L'application propose 7 fonctionnalités principales :
 ## Installation
 
 1. Installer un serveur local (XAMPP ou WAMP).
-2. Copier le dossier du projet dans `htdocs`.
-3. Créer une base de données MySQL et importer le fichier SQL du projet.
-4. Configurer la connexion à la base de données dans le fichier de configuration.
-5. Ouvrir `http://localhost/crm-bancaire` dans le navigateur.
+2. Copier le dossier `crm_bancaire` dans `htdocs/tpphp/`.
+3. Dans phpMyAdmin, créer une base de données nommée `bd_bancaire`, puis importer le fichier `crm_bancaire/config/bd-bancaire.sql`.
+4. Vérifier les paramètres de connexion dans `config/database.php` (par défaut : utilisateur `root`, sans mot de passe).
+5. Créer le dossier `uploads/reclamations` à la racine du projet (pour l'envoi des captures d'écran).
+6. Créer un compte administrateur dans la table `admin` avec phpMyAdmin (le mot de passe doit être haché avec `password_hash()`).
+7. Ouvrir `http://localhost/tpphp/crm_bancaire/` dans le navigateur.
 
 ## Auteur
 
