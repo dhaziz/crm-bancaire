@@ -1,0 +1,250 @@
+/* ==========================================================================
+   VARIABLES GLOBAL & THEME ZITOUNA BANQUE
+   ========================================================================== */
+:root {
+    --zitouna-green: #0A5C36;
+    --zitouna-green-dark: #074327;
+    --zitouna-gold: #C5A059;
+    --zitouna-gold-light: #F4EFE3;
+    --text-dark: #2D3748;
+    --text-light: #718096;
+    --bg-light: #F7FAFC;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+    --border-radius: 8px;
+}
+
+/* ==========================================================================
+   RESETS & STYLES DE BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   LAYOUT & CONTAINER PRINCIPAL (DASHBOARD)
+   ========================================================================== */
+.dashboard {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: var(--zitouna-green);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin: 2rem 0 1rem 0;
+}
+
+/* ==========================================================================
+   COMPOSANTS SPÉCIFIQUES (SOLDE & CARTES)
+   ========================================================================== */
+.carte-solde {
+    background: linear-gradient(135deg, var(--zitouna-green) 0%, var(--zitouna-green-dark) 100%);
+    color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border-left: 5px solid var(--zitouna-gold);
+    box-shadow: 0 10px 20px rgba(10, 92, 54, 0.15);
+    margin-bottom: 2rem;
+}
+
+.carte-solde p {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.carte-solde h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.liste-cartes {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.carte-item {
+    background: var(--bg-light);
+    border: 1px solid #E2E8F0;
+    padding: 1.2rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.carte-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--zitouna-gold);
+}
+
+/* Statuts des cartes / réclamations */
+.statut-actif, .statut-resolue {
+    background: #C6F6D5;
+    color: #22543D;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.statut-en_attente, .statut-en_cours {
+    background: #FEFCBF;
+    color: #744210;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   FORMULAIRES (RECLAMATIONS)
+   ========================================================================== */
+.form-reclamation {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.form-reclamation label {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.form-reclamation select, 
+.form-reclamation textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #CBD5E0;
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-reclamation select:focus, 
+.form-reclamation textarea:focus {
+    outline: none;
+    border-color: var(--zitouna-green);
+    box-shadow: 0 0 0 3px rgba(10, 92, 54, 0.1);
+}
+
+.message {
+    background-color: #E6FFFA;
+    border: 1px solid #B2F5EA;
+    color: #234E52;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   TABLEAUX (MES RECLAMATIONS)
+   ========================================================================== */
+.table-reclamations {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: var(--white);
+}
+
+.table-reclamations th {
+    background-color: var(--zitouna-gold-light);
+    color: var(--zitouna-green-dark);
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 2px solid var(--zitouna-gold);
+}
+
+.table-reclamations td {
+    padding: 1rem;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 0.95rem;
+}
+
+.table-reclamations tr:hover {
+    background-color: rgba(197, 160, 89, 0.05);
+}
+
+/* ==========================================================================
+   BOUTONS & LIENS D'ACTION
+   ========================================================================== */
+.actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn, button[type="submit"] {
+    display: inline-block;
+    background-color: var(--zitouna-green);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-align: center;
+}
+
+.btn:hover, button[type="submit"]:hover {
+    background-color: var(--zitouna-green-dark);
+}
+
+.btn:active, button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.btn-secondaire {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--zitouna-green);
+    border: 2px solid var(--zitouna-green);
+    padding: 0.70rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.btn-secondaire:hover {
+    background-color: var(--zitouna-gold-light);
+    border-color: var(--zitouna-gold);
+    color: var(--zitouna-green-dark);
+}
